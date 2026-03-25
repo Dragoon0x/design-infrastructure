@@ -1,0 +1,113 @@
+{
+  "_meta": {
+    "description": "Design tokens for a SaaS product. Light mode. Based on a neutral palette with blue as the primary interactive color.",
+    "version": "1.0",
+    "last_updated": "2026-02-20"
+  },
+  "color": {
+    "surface": {
+      "primary": {
+        "value": "#FFFFFF",
+        "usage": "Main content background. Default for all page-level containers and the detail area in sidebar layouts.",
+        "never": "Never use for cards or elevated elements. They should use surface-elevated to create visual separation."
+      },
+      "secondary": {
+        "value": "#F8F9FA",
+        "usage": "Sidebar backgrounds, table row alternation, section differentiation, page-level backgrounds behind cards.",
+        "never": "Never use as the background for primary content areas. Content reads best on surface-primary."
+      },
+      "elevated": {
+        "value": "#FFFFFF",
+        "usage": "Cards, modals, dropdowns, popovers. Always paired with shadow-sm or shadow-md to create lift.",
+        "never": "Never use without a shadow. If there's no elevation, use surface-primary instead."
+      }
+    },
+    "text": {
+      "primary": {
+        "value": "#1A1A1A",
+        "usage": "All headings and body text. Default for any readable content.",
+        "contrast_note": "Meets WCAG AAA on all surface tokens."
+      },
+      "secondary": {
+        "value": "#6B7280",
+        "usage": "Supporting text, labels, timestamps, metadata, placeholder text. Anything secondary to the main content.",
+        "never": "Never use for headings, primary body text, or CTAs.",
+        "contrast_note": "Meets WCAG AA on surface-primary and surface-secondary. Test on colored backgrounds."
+      },
+      "disabled": {
+        "value": "#9CA3AF",
+        "usage": "Disabled form elements, inactive tabs, unavailable options.",
+        "never": "Never use for active, readable content."
+      },
+      "inverse": {
+        "value": "#FFFFFF",
+        "usage": "Text on dark or colored backgrounds (primary buttons, banners, badges).",
+        "never": "Never use on light backgrounds."
+      }
+    },
+    "interactive": {
+      "primary": {
+        "value": "#2563EB",
+        "usage": "Primary buttons, active states, links, selected items, focus rings.",
+        "hover": "#1D4ED8",
+        "active": "#1E40AF"
+      },
+      "danger": {
+        "value": "#DC2626",
+        "usage": "Delete buttons, error states, destructive actions only.",
+        "hover": "#B91C1C",
+        "never": "Never use for warnings (use feedback-warning instead). Never use for non-destructive actions."
+      }
+    },
+    "border": {
+      "default": {
+        "value": "#E5E7EB",
+        "usage": "Card borders, input borders, dividers, table borders."
+      },
+      "strong": {
+        "value": "#D1D5DB",
+        "usage": "Active input borders, emphasized dividers."
+      },
+      "focus": {
+        "value": "#2563EB",
+        "usage": "Focus rings on interactive elements. 2px offset.",
+        "never": "Never use as a decorative border."
+      }
+    },
+    "feedback": {
+      "success": { "value": "#059669", "usage": "Success messages, completed states, positive metrics." },
+      "warning": { "value": "#D97706", "usage": "Warning messages, approaching limits, needs attention." },
+      "error": { "value": "#DC2626", "usage": "Error messages, validation failures, failed states." },
+      "info": { "value": "#2563EB", "usage": "Informational messages, tips, neutral notifications." }
+    }
+  },
+  "spacing": {
+    "xs": { "value": "4px", "usage": "Inside compact elements: between icon and label, between badge text and edge." },
+    "sm": { "value": "8px", "usage": "Between related elements: form label to input, button icon to text, list item padding." },
+    "md": { "value": "16px", "usage": "Default padding inside cards and containers. Gap between grid items. Section internal spacing." },
+    "lg": { "value": "24px", "usage": "Between sections within a page. Card padding for spacious layouts. Between form groups." },
+    "xl": { "value": "32px", "usage": "Between major page sections. Above section headings. Page top padding." },
+    "2xl": { "value": "48px", "usage": "Page-level vertical spacing. Between completely distinct content areas. Hero section padding." }
+  },
+  "typography": {
+    "heading-xl": { "size": "30px", "weight": "700", "line_height": "1.2", "usage": "Page titles only. One per page." },
+    "heading-lg": { "size": "24px", "weight": "600", "line_height": "1.25", "usage": "Section titles within a page." },
+    "heading-md": { "size": "20px", "weight": "600", "line_height": "1.3", "usage": "Card titles, dialog titles, subsection headers." },
+    "heading-sm": { "size": "16px", "weight": "600", "line_height": "1.4", "usage": "Minor headings, sidebar section labels, table group headers." },
+    "body-lg": { "size": "16px", "weight": "400", "line_height": "1.6", "usage": "Primary body text, long-form content, descriptions." },
+    "body-md": { "size": "14px", "weight": "400", "line_height": "1.5", "usage": "Default UI text, table cells, form inputs, list items." },
+    "body-sm": { "size": "12px", "weight": "400", "line_height": "1.5", "usage": "Helper text, timestamps, metadata, secondary labels." },
+    "caption": { "size": "11px", "weight": "500", "line_height": "1.4", "usage": "Badges, tags, overline labels. Never for readable paragraphs." }
+  },
+  "shadow": {
+    "sm": { "value": "0 1px 2px rgba(0,0,0,0.05)", "usage": "Cards, dropdowns. Subtle lift." },
+    "md": { "value": "0 4px 6px rgba(0,0,0,0.07)", "usage": "Modals, popovers, elevated actions." },
+    "lg": { "value": "0 10px 15px rgba(0,0,0,0.1)", "usage": "Large modals, command palettes, focused elements." }
+  },
+  "radius": {
+    "sm": { "value": "4px", "usage": "Buttons, inputs, badges, tags." },
+    "md": { "value": "8px", "usage": "Cards, modals, dropdowns, containers." },
+    "lg": { "value": "12px", "usage": "Large cards, hero sections, feature blocks." },
+    "full": { "value": "9999px", "usage": "Avatars, pills, circular buttons only." }
+  }
+}

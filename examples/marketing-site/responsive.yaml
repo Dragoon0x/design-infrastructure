@@ -1,0 +1,60 @@
+# Marketing Site Responsive Rules
+
+breakpoints:
+  mobile: "0-767px"
+  tablet: "768-1023px"
+  desktop: "1024px+"
+  wide: "1440px+"
+
+responsive_rules:
+
+  container:
+    wide: "max-width 1200px, centered"
+    desktop: "max-width 1200px, centered, 48px horizontal padding"
+    tablet: "32px horizontal padding"
+    mobile: "20px horizontal padding"
+
+  navigation:
+    desktop: "horizontal nav bar, sticky"
+    mobile: "hamburger menu, full-screen overlay"
+
+  hero:
+    desktop: "display font, full layout"
+    tablet: "heading-xl replaces display, reduce padding"
+    mobile: "heading-xl, stack split layouts vertically, CTAs stack full-width"
+
+  feature_grids:
+    desktop: "3 columns"
+    tablet: "2 columns"
+    mobile: "1 column"
+
+  feature_spotlights:
+    desktop: "text + image side by side, alternating"
+    mobile: "stack vertically, text always above image"
+
+  pricing_cards:
+    desktop: "horizontal row"
+    tablet: "2 columns, wrap"
+    mobile: "single column, recommended plan first"
+
+  section_spacing:
+    desktop: "spacing-3xl (96px)"
+    tablet: "spacing-2xl (64px)"
+    mobile: "spacing-xl (48px)"
+
+  typography_scaling:
+    display:
+      desktop: "56px"
+      tablet: "44px"
+      mobile: "32px"
+    heading_xl:
+      desktop: "40px"
+      mobile: "28px"
+    heading_lg:
+      desktop: "28px"
+      mobile: "22px"
+
+  touch_targets:
+    minimum_size: "44px"
+    nav_links: "44px touch area minimum, even if text is smaller"
+    cta_buttons: "48px height minimum on mobile"

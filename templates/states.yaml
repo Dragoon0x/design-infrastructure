@@ -1,0 +1,72 @@
+# states.yaml
+# Patterns for empty, loading, error, and success states.
+# These are the states agents mess up most often because
+# they focus on the happy path and forget everything else.
+
+state_patterns:
+
+  empty_state:
+    # When there's no data to display
+    structure:
+      - illustration: "contextual to the content type, not generic"
+      - heading: "describes what's missing, heading-md"
+      - description: "explains how to populate, body-sm, text-secondary"
+      - cta: "action that resolves the empty state, Button primary"
+    alignment: "center"
+    max_width: "400px"
+    spacing: "spacing-md between elements"
+    anti_patterns:
+      - "Never show a completely blank area"
+      - "Never show just text without a CTA"
+      - "Never use the same generic illustration for every empty state"
+      - "The empty state should always lead to an action"
+
+  loading_state:
+    # When content is being fetched or computed
+    approach: "skeleton screens, not spinners"
+    structure:
+      - match_layout: "skeleton shape mirrors the content being loaded"
+      - animation: "subtle pulse, 1.5s cycle"
+      - duration_fallback: "if loading exceeds 5s, add text: 'Still loading...'"
+      - timeout: "if loading exceeds 15s, show error state with retry"
+    anti_patterns:
+      - "Never show a centered spinner on an otherwise empty page"
+      - "Never show loading for data that loads under 200ms"
+      - "Never block the entire page when only one section is loading"
+
+  error_state:
+    # When something went wrong
+    structure:
+      - icon_or_illustration: "contextual, not alarming"
+      - heading: "what went wrong, plain language"
+      - description: "what the user can do about it"
+      - primary_action: "retry or the most helpful next step"
+      - secondary_action: "contact support or go back (optional)"
+    tone: "honest and helpful, never blame the user"
+    anti_patterns:
+      - "Never show error codes without a human-readable explanation"
+      - "Never show an error without a way forward"
+      - "Never use red for the entire error container, just the icon or accent"
+
+  success_state:
+    # When an action completed successfully
+    approach: "inline confirmation, not a new page"
+    structure:
+      - feedback: "toast notification or inline success message"
+      - duration: "auto-dismiss after 5s for non-critical, persist for critical"
+      - icon: "checkmark, success color"
+    anti_patterns:
+      - "Never redirect to a success page for simple actions"
+      - "Never show a modal just to say 'Success!'"
+      - "Never use success styling that blocks the user's next action"
+
+  partial_state:
+    # When some data loaded but not all
+    approach: "show what's available, indicate what's still loading"
+    structure:
+      - loaded_content: "render immediately"
+      - pending_content: "skeleton in place"
+      - failed_content: "inline error with retry for that section only"
+    anti_patterns:
+      - "Never hold the entire page for one slow section"
+      - "Never silently hide sections that failed to load"

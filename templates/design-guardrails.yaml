@@ -1,0 +1,55 @@
+# design-guardrails.yaml
+# Anti-patterns and hard rules. Things agents should
+# never do regardless of context. If hierarchy-rules
+# and compositions are "how to build well," guardrails
+# are "what to never build."
+
+layout_guardrails:
+  - "Never nest scrollable containers inside scrollable containers"
+  - "Never use horizontal scroll for primary content on any screen size"
+  - "Never place critical actions below the fold without a visible indicator that content continues"
+  - "Never center-align body text longer than 3 lines"
+  - "Never use more than one sidebar on the same page"
+  - "Maximum content width for readable text: 720px (approximately 65-75 characters per line)"
+
+component_guardrails:
+  - "Never place a card inside another card"
+  - "Never open a modal from inside a modal"
+  - "Never use more than one primary button in the same visible area"
+  - "Never use a tooltip to hide essential information"
+  - "Never use a dropdown for fewer than 3 options (use radio buttons or segmented control)"
+  - "Never use a dropdown for more than 15 options without search"
+  - "Tables must always have a header row. No exceptions."
+  - "Never auto-play video or audio without explicit user action"
+
+typography_guardrails:
+  - "Never go below 14px for any readable text on any device"
+  - "Never use more than 2 font families on the same page"
+  - "Never use all-caps for text longer than 3 words (except acronyms)"
+  - "Never use light (300) font weight for text smaller than 16px"
+  - "Never center-align more than 3 consecutive lines of text"
+
+color_guardrails:
+  - "Never use color as the only indicator of meaning (always pair with icon, text, or pattern)"
+  - "Never use red for non-error, non-destructive UI elements"
+  - "Never place text on backgrounds without checking contrast ratio (minimum 4.5:1 for body, 3:1 for large text)"
+  - "Never use more than 3 distinct colors on a single page (excluding grays and the base palette)"
+
+spacing_guardrails:
+  - "Never use inconsistent spacing between identical elements (all cards in a grid get the same gap)"
+  - "Never use zero padding inside a container with a visible border or background"
+  - "Related elements should always be closer together than unrelated elements (proximity principle)"
+
+interaction_guardrails:
+  - "Never rely on hover states as the only way to reveal actions or information"
+  - "Never move or reflow content when the user is about to click something"
+  - "Never disable a button without explaining why it's disabled (use a tooltip or helper text)"
+  - "All interactive elements must have a visible focus state for keyboard navigation"
+  - "Touch targets must be minimum 44x44px on touch devices"
+
+accessibility_guardrails:
+  - "Every image must have alt text (descriptive for content images, empty for decorative)"
+  - "Form inputs must always have visible labels (not just placeholders)"
+  - "Error messages must be associated with the specific field, not just displayed at the top of the form"
+  - "Page must be navigable by keyboard alone"
+  - "Color contrast must meet WCAG AA minimum (4.5:1 body, 3:1 large text)"

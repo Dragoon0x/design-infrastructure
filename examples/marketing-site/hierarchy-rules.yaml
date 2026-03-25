@@ -1,0 +1,59 @@
+# Marketing Site Hierarchy Rules
+
+heading_hierarchy:
+
+  hero_headline:
+    token: "display"
+    max_per_page: 1
+    usage: "The single biggest statement on the page. Only in the hero."
+
+  section_headline:
+    token: "heading-xl"
+    relationship: "one per major page section"
+    spacing_above: "spacing-2xl or spacing-3xl"
+    usage: "Features, Pricing, Testimonials, CTA section headings."
+
+  feature_title:
+    token: "heading-lg"
+    relationship: "inside a feature spotlight or sub-section"
+    usage: "Individual feature deep-dives, alternating text-image rows."
+
+  card_title:
+    token: "heading-md"
+    relationship: "inside a card or list item"
+    usage: "Feature cards, pricing plan names, FAQ questions, testimonial attribution."
+
+  overline:
+    token: "overline"
+    relationship: "always directly above a headline"
+    usage: "Category labels. 'FEATURES', 'PRICING', 'WHAT PEOPLE SAY'. Short, uppercase."
+
+constraints:
+  - "Display font is used only once, only in the hero"
+  - "Never use display or heading-xl inside a card"
+  - "Maximum 2 heading levels per section (section headline + card titles)"
+  - "Every section headline should be visible without scrolling once you reach that section"
+  - "Overlines are always paired with a headline below them. Never standalone."
+
+emphasis_rules:
+
+  principle: "one visual focal point per viewport"
+
+  hero: "the headline is the focal point. Everything else supports it."
+  feature_section: "the section headline introduces, then cards share attention equally"
+  pricing: "the recommended plan is the focal point. Other plans are secondary."
+  testimonials: "the quote text is primary. Attribution is secondary."
+  cta_band: "the CTA button is the focal point. Headline supports it."
+
+  constraints:
+    - "Never compete the hero headline with a large product screenshot at equal visual weight"
+    - "In pricing, only one plan gets the 'recommended' visual treatment"
+    - "CTA buttons should be the most saturated color on the page"
+    - "Background images and illustrations should never overpower text readability"
+
+content_hierarchy:
+
+  primary: "headlines and CTAs - what you want people to read first and act on"
+  supporting: "descriptions and feature explanations - context for the primary content"
+  proof: "testimonials, logos, stats - evidence that supports the claims"
+  detail: "fine print, footer links, legal - necessary but not prominent"

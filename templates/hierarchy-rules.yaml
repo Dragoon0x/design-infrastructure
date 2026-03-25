@@ -1,0 +1,70 @@
+# hierarchy-rules.yaml
+# Typography relationships, emphasis logic, and the
+# rules that prevent AI-generated pages from looking
+# like everything is screaming at the same volume.
+
+heading_hierarchy:
+  
+  page_title:
+    token: "heading-xl"
+    max_per_page: 1
+    usage: ""
+    
+  section_title:
+    token: "heading-lg"
+    relationship: "always below page-title"
+    spacing_above: ""
+    usage: ""
+    
+  card_title:
+    token: "heading-md"
+    relationship: "inside card or content block"
+    spacing_below: ""
+    usage: ""
+
+  subsection_title:
+    token: "heading-sm"
+    relationship: "inside a section, below section-title"
+    usage: ""
+
+constraints:
+  - "Never use heading-xl inside a card or nested container"
+  - "Never use more than 3 levels of heading on a single page"
+  - "If you need more than 3 levels, the page should be split into multiple pages"
+  - "Headings should never skip levels (xl -> sm without lg in between)"
+
+emphasis_rules:
+  
+  principle: "one emphasis per section"
+  
+  methods:
+    - "Size: larger type draws attention first"
+    - "Color: brand or accent color against neutral"
+    - "Weight: bold against regular weight"
+    - "Position: top-left reads first in LTR layouts"
+  
+  constraints:
+    - "Use size OR color for emphasis, not both simultaneously"
+    - "If the heading carries emphasis, body text stays neutral"
+    - "If a data point carries emphasis (colored metric, bold number), the heading above it stays understated"
+    - "Maximum one primary-colored element per content section"
+
+content_hierarchy:
+  
+  # How different content types relate visually
+  primary_content:
+    role: "the main thing the user came to see"
+    treatment: "largest, most prominent, most space"
+    
+  supporting_content:
+    role: "context that helps interpret primary content"
+    treatment: "smaller type, secondary text color, less spacing"
+    
+  metadata:
+    role: "timestamps, authors, tags, status labels"
+    treatment: "caption size, secondary or tertiary text color"
+    
+  actions:
+    role: "things the user can do"
+    treatment: "visually distinct from content (button styling, interactive color)"
+    constraint: "actions should never compete with primary content for attention"

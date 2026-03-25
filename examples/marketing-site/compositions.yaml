@@ -1,0 +1,149 @@
+# Marketing Site Composition Rules
+
+composition_rules:
+
+  cta_group:
+    pattern: "primary + secondary side by side"
+    primary:
+      component: "Button"
+      variant: "primary, large size"
+      label: "action-oriented: 'Start free trial', 'Get started', 'See pricing'"
+    secondary:
+      component: "Button or text link"
+      variant: "ghost or outline"
+      label: "lower commitment: 'Learn more', 'Watch demo', 'See how it works'"
+      gap: "spacing-md"
+    on_dark_backgrounds:
+      primary: "white button with dark text"
+      secondary: "ghost button with white text and white border"
+    mobile:
+      layout: "stack vertically, both full-width, primary on top"
+    anti_patterns:
+      - "Never use two primary buttons in a CTA group"
+      - "CTA labels must be specific actions, never 'Click here' or 'Submit'"
+      - "Never have more than 2 CTAs in a hero"
+
+  section_header:
+    structure: "overline + headline + description"
+    overline:
+      token: "overline"
+      color: "interactive-primary on light, accent on dark"
+      content: "1-3 words, all caps, describes the section category"
+      optional: true
+    headline:
+      token: "heading-xl"
+      max_width: "640px"
+      content: "benefit-focused, not feature-focused"
+    description:
+      token: "body-lg"
+      color: "text-secondary on light, text-on-dark-secondary on dark"
+      max_width: "560px"
+      content: "1-2 sentences expanding on the headline"
+    alignment: "center for standalone sections, left for split layouts"
+    spacing:
+      overline_to_headline: "spacing-sm"
+      headline_to_description: "spacing-md"
+      description_to_content: "spacing-xl"
+    anti_patterns:
+      - "Never skip the headline. Overline and description are optional, headline is not."
+      - "Description should never exceed 2 sentences"
+      - "Overline should never exceed 3 words"
+
+  feature_card:
+    structure: "icon + title + description"
+    icon:
+      size: "40px"
+      style: "line icon or small illustration, primary or accent color"
+      position: "top-left or top-center depending on card alignment"
+    title:
+      token: "heading-md"
+      spacing_above: "spacing-md"
+    description:
+      token: "body-md"
+      color: "text-secondary"
+      max_lines: "3-4 lines. If you need more, the feature card isn't the right pattern."
+      spacing_above: "spacing-xs"
+    link:
+      optional: true
+      style: "text link with arrow, below description"
+      spacing_above: "spacing-sm"
+    anti_patterns:
+      - "Never use a feature card for long-form explanation. Keep it scannable."
+      - "All cards in a grid must have the same structure (all with icons, or none with icons)"
+      - "Never mix card heights in the same row"
+
+  pricing_card:
+    structure: "header + price + features + cta"
+    header:
+      plan_name: "heading-md"
+      description: "body-sm, text-secondary, one line"
+    price:
+      amount: "display or heading-xl"
+      period: "body-sm, text-secondary, e.g. '/month'"
+      spacing_above: "spacing-lg"
+    feature_list:
+      spacing_above: "spacing-lg"
+      items: "checkmark icon + body-md per line"
+      spacing_between: "spacing-sm"
+      included: "checkmark, text-primary"
+      excluded: "x-mark or dash, text-disabled (optional, only on comparison)"
+    cta:
+      spacing_above: "spacing-lg"
+      full_width: true
+      recommended_plan: "primary button"
+      other_plans: "outline button"
+    recommended_badge:
+      position: "top of card, centered"
+      style: "small badge, primary background, white text, 'Most popular' or 'Recommended'"
+    anti_patterns:
+      - "Never hide the price or make it hard to find"
+      - "Feature lists should be scannable, not paragraphs"
+      - "Max 10 features listed. Beyond that, link to a comparison page."
+
+  testimonial_card:
+    structure: "quote + attribution"
+    quote:
+      token: "body-md"
+      style: "regular weight. No quotation marks in the design, use a large quote icon or none."
+      max_length: "3-4 sentences"
+    attribution:
+      spacing_above: "spacing-md"
+      avatar: "40px circle, optional"
+      name: "body-md, bold"
+      title_company: "body-sm, text-secondary"
+      layout: "avatar left, name and title stacked right"
+    anti_patterns:
+      - "Never use testimonials without a real name and company"
+      - "Never truncate testimonials with '...' to make them fit"
+
+  social_proof_strip:
+    structure: "horizontal row of logos or stats"
+    logo_row:
+      grayscale: true
+      opacity: "60%"
+      hover: "full color, 100% opacity (optional)"
+      max_logos: 6
+      label_above: "body-sm, text-secondary, e.g. 'Trusted by teams at'"
+    stats_row:
+      layout: "3-4 stats in a horizontal row"
+      stat_number: "heading-lg or heading-xl, text-primary"
+      stat_label: "body-sm, text-secondary"
+    responsive:
+      mobile: "logos wrap to 2 rows or carousel, stats stack 2x2"
+    anti_patterns:
+      - "Never display more than 6 logos (looks cluttered)"
+      - "Never mix logo sizes visually, normalize to similar visual weight"
+
+  nav_bar:
+    structure: "logo + links + cta"
+    left: "logo"
+    center_or_right: "navigation links, body-md, max 5-6 items"
+    right: "secondary action (Login) + primary CTA (Get started)"
+    height: "64px"
+    position: "sticky top, blur background on scroll"
+    mobile:
+      hamburger: "right-side, opens full-screen or slide-in menu"
+      cta: "visible in hamburger menu, full-width at bottom"
+    anti_patterns:
+      - "Never hide the primary CTA in the hamburger menu on mobile"
+      - "Never use dropdowns for top-level nav on marketing sites unless 7+ pages"

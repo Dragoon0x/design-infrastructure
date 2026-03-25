@@ -1,0 +1,81 @@
+# SaaS Product Hierarchy Rules
+
+heading_hierarchy:
+
+  page_title:
+    token: "heading-xl"
+    weight: "700"
+    max_per_page: 1
+    usage: "The single most important label on the page. Dashboard, Settings, Projects, etc."
+
+  section_title:
+    token: "heading-lg"
+    weight: "600"
+    relationship: "always below page-title in reading order"
+    spacing_above: "spacing-xl"
+    usage: "Major sections within a page. In settings: Account, Billing, Notifications."
+
+  card_title:
+    token: "heading-md"
+    weight: "600"
+    relationship: "inside a card or contained section"
+    spacing_below: "spacing-xs"
+    usage: "Card headers, dialog titles, expandable section headers."
+
+  subsection_title:
+    token: "heading-sm"
+    weight: "600"
+    relationship: "inside a section, below section-title or card-title"
+    usage: "Form group labels, sidebar section dividers, minor groupings."
+
+constraints:
+  - "Never use heading-xl inside a card, modal, or nested container"
+  - "Maximum 3 heading levels per page. If you need more depth, split the page."
+  - "Headings never skip levels (xl to sm without lg in between)"
+  - "Every section with a heading must have content below it. No empty sections."
+  - "Sidebar navigation items use body-md weight-500, not heading tokens"
+
+emphasis_rules:
+
+  principle: "one primary emphasis per visible section"
+
+  methods:
+    size: "larger type draws the eye first"
+    color: "interactive-primary or feedback colors against neutral text"
+    weight: "semibold or bold against regular weight"
+    position: "top-left in LTR layouts gets read first"
+
+  constraints:
+    - "Use size OR color for emphasis in a given section, not both on the same element"
+    - "If the heading carries emphasis (large, bold), supporting content stays neutral"
+    - "If a data point needs emphasis (highlighted metric, status badge), the heading above it should be understated"
+    - "Maximum one interactive-primary colored text element per section (excluding links)"
+    - "Bold text within body paragraphs should be used sparingly: max 1 bold phrase per paragraph"
+
+  dashboard_metrics:
+    primary_metric: "heading-xl or heading-lg, text-primary"
+    metric_label: "body-sm, text-secondary, above or below the number"
+    trend_indicator: "body-sm, feedback-success or feedback-error, with arrow icon"
+    constraint: "highlight max 1-2 metrics per dashboard view. If everything is big, nothing is important."
+
+content_hierarchy:
+
+  primary_content:
+    role: "the main thing the user came to see or do"
+    treatment: "largest type, most prominent position, most whitespace"
+    examples: "the data table on a list page, the form on a settings page, the metrics on a dashboard"
+
+  supporting_content:
+    role: "context that helps interpret or act on primary content"
+    treatment: "body-md, text-primary, positioned adjacent to primary content"
+    examples: "descriptions below headings, helper text near forms, sidebar context"
+
+  metadata:
+    role: "timestamps, authors, IDs, tags, status labels"
+    treatment: "body-sm or caption, text-secondary"
+    examples: "'Created 2 days ago', 'ID: proj_abc123', status badges"
+
+  actions:
+    role: "things the user can do"
+    treatment: "visually distinct from content (button styling, interactive color)"
+    constraint: "actions never compete with primary content for visual attention. Content is what they see, actions are what they do."

@@ -1,0 +1,52 @@
+# Marketing Site Design Guardrails
+
+layout_guardrails:
+  - "Never use more than one hero section per page"
+  - "Never use the same background color for adjacent sections"
+  - "Maximum content width: 1200px. Readable text max: 640px."
+  - "Never center-align body text longer than 3 lines"
+  - "Hero must be visible without scrolling (headline + CTA above the fold)"
+  - "Footer is always the last element. Nothing below the footer."
+  - "Never create a section with less than spacing-2xl vertical padding"
+
+typography_guardrails:
+  - "Display font is used once per page, in the hero only"
+  - "Never go below 14px for readable text"
+  - "Headlines should be benefit-focused ('Ship faster'), not feature-focused ('Automated deployment pipeline')"
+  - "Never use more than 2 font families"
+  - "Overlines are always uppercase, always short (1-3 words), always above a headline"
+
+cta_guardrails:
+  - "Every page needs at least 2 CTA touchpoints (hero + end of page minimum)"
+  - "Never use more than one primary CTA per visible viewport"
+  - "CTA button labels must be specific actions: 'Start free trial', not 'Learn more' for primary"
+  - "Never use 'Click here' or 'Submit' as CTA text"
+  - "On dark backgrounds, primary CTA should be white. Never use a dark button on a dark background."
+  - "Secondary CTAs should be visually lighter than primary (outline or ghost style)"
+
+image_guardrails:
+  - "Product screenshots must be current. Never show outdated UI."
+  - "Illustrations should have a consistent style across the page"
+  - "Never use stock photos that feel generic. If you can't tell what company it's for, it's too generic."
+  - "Background images must have sufficient overlay to maintain text readability"
+  - "Hero images should be optimized for fast loading (under 200KB)"
+
+color_guardrails:
+  - "Never use more than 3 distinct section background colors per page"
+  - "Text on any background must meet WCAG AA contrast"
+  - "Gradient usage: hero and accents only. Never for body text backgrounds."
+  - "Social proof logos should be grayscale to avoid competing with brand colors"
+
+conversion_guardrails:
+  - "Never ask for more information than needed (email only for newsletter, not name + email + company)"
+  - "Never hide pricing behind a 'Contact us' wall for standard plans"
+  - "Never use fake urgency ('Only 3 spots left!') unless it's real and verifiable"
+  - "Never use a popup for newsletter signup in the first 10 seconds of a page visit"
+  - "Never auto-play video with sound"
+
+accessibility_guardrails:
+  - "All images must have descriptive alt text"
+  - "Animated elements must respect prefers-reduced-motion"
+  - "Form inputs must have visible labels"
+  - "Color must never be the only way to communicate information"
+  - "Page must be navigable by keyboard"

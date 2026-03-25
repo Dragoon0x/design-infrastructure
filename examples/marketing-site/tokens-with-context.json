@@ -1,0 +1,98 @@
+{
+  "_meta": {
+    "description": "Design tokens for a marketing site. Bolder palette, more expressive typography, optimized for conversion and visual impact.",
+    "version": "1.0",
+    "last_updated": "2026-02-20"
+  },
+  "color": {
+    "surface": {
+      "primary": {
+        "value": "#FFFFFF",
+        "usage": "Default background for content sections.",
+        "never": "Never use for hero sections. Hero should use surface-brand or surface-dark for impact."
+      },
+      "dark": {
+        "value": "#0F172A",
+        "usage": "Dark sections for contrast and visual rhythm. Footer, feature highlights, social proof bands.",
+        "never": "Never use for more than 40% of the page. Alternation creates rhythm."
+      },
+      "brand": {
+        "value": "#EEF2FF",
+        "usage": "Light brand-tinted sections. CTA bands, feature highlights, testimonial backgrounds.",
+        "never": "Never use adjacent to another tinted section. Alternate with white or dark."
+      },
+      "elevated": {
+        "value": "#FFFFFF",
+        "usage": "Cards floating over tinted or dark backgrounds. Always with shadow-md.",
+        "never": "Never use cards on surface-primary without a tinted background behind them."
+      }
+    },
+    "text": {
+      "primary": {
+        "value": "#0F172A",
+        "usage": "Headlines and body text on light backgrounds."
+      },
+      "secondary": {
+        "value": "#475569",
+        "usage": "Subheadings, supporting copy, feature descriptions.",
+        "never": "Never use for headlines or CTAs."
+      },
+      "on_dark": {
+        "value": "#F8FAFC",
+        "usage": "All text on dark backgrounds."
+      },
+      "on_dark_secondary": {
+        "value": "#94A3B8",
+        "usage": "Supporting text on dark backgrounds.",
+        "contrast_note": "Meets WCAG AA on surface-dark. Verify on other dark colors."
+      }
+    },
+    "interactive": {
+      "primary": {
+        "value": "#4F46E5",
+        "usage": "Primary CTA buttons, key links.",
+        "hover": "#4338CA",
+        "active": "#3730A3"
+      },
+      "secondary": {
+        "value": "#FFFFFF",
+        "usage": "Secondary CTAs on dark backgrounds. White button with primary text.",
+        "hover": "#F8FAFC"
+      }
+    },
+    "accent": {
+      "gradient_start": { "value": "#4F46E5", "usage": "Hero gradient, badge backgrounds, decorative elements." },
+      "gradient_end": { "value": "#7C3AED", "usage": "End of gradient. Use sparingly." }
+    }
+  },
+  "spacing": {
+    "xs": { "value": "4px", "usage": "Icon to label gaps." },
+    "sm": { "value": "8px", "usage": "Between related inline elements." },
+    "md": { "value": "16px", "usage": "Card internal padding, grid gaps on mobile." },
+    "lg": { "value": "24px", "usage": "Between elements within a section." },
+    "xl": { "value": "48px", "usage": "Between sub-sections within a major section." },
+    "2xl": { "value": "64px", "usage": "Default spacing above and below major page sections." },
+    "3xl": { "value": "96px", "usage": "Between hero and first content section. Between major page divisions." }
+  },
+  "typography": {
+    "display": { "size": "56px", "weight": "800", "line_height": "1.1", "letter_spacing": "-0.02em", "usage": "Hero headline only. One per page." },
+    "heading-xl": { "size": "40px", "weight": "700", "line_height": "1.15", "letter_spacing": "-0.01em", "usage": "Section headlines (Features, Pricing, Testimonials)." },
+    "heading-lg": { "size": "28px", "weight": "700", "line_height": "1.2", "usage": "Sub-section headlines, feature titles." },
+    "heading-md": { "size": "20px", "weight": "600", "line_height": "1.3", "usage": "Card titles, pricing plan names, FAQ questions." },
+    "body-lg": { "size": "18px", "weight": "400", "line_height": "1.7", "usage": "Hero subheading, section descriptions, feature explanations." },
+    "body-md": { "size": "16px", "weight": "400", "line_height": "1.6", "usage": "General body copy, feature details, testimonial text." },
+    "body-sm": { "size": "14px", "weight": "400", "line_height": "1.5", "usage": "Fine print, footer links, metadata." },
+    "overline": { "size": "13px", "weight": "600", "line_height": "1.4", "letter_spacing": "0.05em", "usage": "Section labels above headlines. 'FEATURES', 'PRICING'. Always uppercase, always short." }
+  },
+  "shadow": {
+    "sm": { "value": "0 1px 3px rgba(0,0,0,0.08)", "usage": "Feature cards on light backgrounds." },
+    "md": { "value": "0 4px 12px rgba(0,0,0,0.1)", "usage": "Pricing cards, testimonial cards, elevated CTAs." },
+    "lg": { "value": "0 12px 24px rgba(0,0,0,0.12)", "usage": "Hero product screenshots, floating elements." }
+  },
+  "radius": {
+    "sm": { "value": "6px", "usage": "Buttons, inputs, badges." },
+    "md": { "value": "12px", "usage": "Cards, feature blocks." },
+    "lg": { "value": "16px", "usage": "Hero cards, large feature images, pricing tables." },
+    "xl": { "value": "24px", "usage": "Full-width section containers with rounded corners." }
+  }
+}

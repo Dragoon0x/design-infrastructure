@@ -1,0 +1,86 @@
+# SaaS Product State Patterns
+
+state_patterns:
+
+  empty_state:
+    table_empty:
+      illustration: "contextual line illustration (e.g. empty folder for files, empty list for tasks)"
+      heading: "heading-md, e.g. 'No projects yet'"
+      description: "body-sm, text-secondary, e.g. 'Create your first project to get started.'"
+      cta: "Button primary, e.g. 'Create project'"
+      alignment: "center, vertically centered in the table area"
+      max_width: "400px"
+    dashboard_empty:
+      illustration: "welcome illustration"
+      heading: "heading-md, e.g. 'Welcome to your dashboard'"
+      description: "body-sm, text-secondary, brief explanation of what will appear here"
+      cta: "Button primary, the first action they should take"
+      secondary: "text link to documentation or tour"
+    search_no_results:
+      icon: "search icon, text-secondary"
+      heading: "heading-md, e.g. 'No results for \"query\"'"
+      description: "body-sm, text-secondary, suggestions to broaden search"
+      cta: "text link, 'Clear filters' or 'Clear search'"
+    anti_patterns:
+      - "Never show a completely blank area where data should be"
+      - "Never use the same illustration for every empty state"
+      - "Empty states must always have a CTA that resolves the emptiness"
+
+  loading_state:
+    page_load:
+      approach: "skeleton screens matching the page layout"
+      skeleton_shape: "rectangles matching heading widths, card shapes, table rows"
+      animation: "subtle pulse, 1.5s ease-in-out cycle"
+      background: "surface-secondary for skeleton shapes"
+    inline_load:
+      approach: "spinner inside the element that triggered the action"
+      spinner_size: "16px for buttons, 24px for sections"
+      button_behavior: "disable button, replace label with spinner"
+    long_load:
+      threshold: "5 seconds"
+      behavior: "add text below skeleton: 'Still loading...'"
+      timeout: "15 seconds, show error state with retry button"
+    anti_patterns:
+      - "Never show a centered spinner on an empty page"
+      - "Never block the entire UI when only one section is loading"
+      - "Never show skeletons for data that loads under 200ms"
+      - "Never remove existing content to show a loading state (overlay or inline instead)"
+
+  error_state:
+    page_error:
+      illustration: "contextual error illustration (not a generic warning triangle)"
+      heading: "heading-md, plain language, e.g. 'Something went wrong'"
+      description: "body-sm, text-secondary, what the user can do"
+      primary_action: "Button primary, 'Try again'"
+      secondary_action: "text link, 'Contact support' or 'Go back'"
+    inline_error:
+      approach: "red border on the affected element + error message below"
+      message: "body-sm, feedback-error color, specific about what went wrong"
+      icon: "error icon before message text"
+    connection_error:
+      banner: "full-width warning banner at top of page"
+      message: "'You appear to be offline. Changes will sync when you reconnect.'"
+      style: "feedback-warning background at 10% opacity, warning icon"
+      persistence: "stays until connection restored"
+    anti_patterns:
+      - "Never show error codes without a human-readable explanation"
+      - "Never show an error without a way forward (retry, go back, contact support)"
+      - "Never use red for the entire error container, just the accent/icon"
+      - "Never clear form data when showing a validation error"
+
+  success_state:
+    action_success:
+      type: "toast notification"
+      position: "top-right"
+      icon: "checkmark, feedback-success"
+      message: "body-md, specific: 'Project created' not 'Success!'"
+      auto_dismiss: "5 seconds"
+    destructive_success:
+      type: "toast notification"
+      message: "body-md, confirms what was deleted/removed"
+      includes: "undo action when possible"
+      auto_dismiss: "8 seconds (longer to allow undo)"
+    anti_patterns:
+      - "Never redirect to a success page for simple actions"
+      - "Never show a modal just to confirm success"
+      - "Never use generic 'Success!' without specifying what succeeded"

@@ -1,0 +1,61 @@
+# SaaS Product Design Guardrails
+
+layout_guardrails:
+  - "Never nest scrollable containers inside scrollable containers"
+  - "Never use horizontal scroll for primary content"
+  - "Maximum content width for readable text: 720px (65-75 characters per line)"
+  - "Never center-align body text longer than 3 lines"
+  - "Never place critical actions (save, submit, delete) below the fold without a visible scroll indicator"
+  - "Sidebar + detail layouts must always show at least 480px for the detail area"
+  - "Never stack more than 2 layout levels deep (page > section > card is the max)"
+
+component_guardrails:
+  - "Never place a card inside another card"
+  - "Never open a modal from inside a modal"
+  - "Never use more than one primary button in the same visible area"
+  - "Never use a tooltip to hide essential information the user needs to complete a task"
+  - "Never use a dropdown for fewer than 3 options (use radio buttons or segmented control)"
+  - "Never use a dropdown for more than 15 options without a search filter"
+  - "Tables must always have a header row"
+  - "Never use a table for fewer than 3 columns (use a list layout instead)"
+  - "Toggle switches are for instant changes only. If the change requires a save action, use a checkbox."
+  - "Never auto-submit a form. Always require an explicit action (button click)."
+  - "Destructive actions (delete, remove, revoke) always require a confirmation dialog"
+
+typography_guardrails:
+  - "Never go below 14px (body-md) for any readable text"
+  - "Never use more than 2 font families on the same page"
+  - "Never use all-caps for text longer than 3 words (except acronyms and overline labels)"
+  - "Never use light (300) font weight for text smaller than 16px"
+  - "Never underline text that isn't a link"
+
+color_guardrails:
+  - "Never use color as the only way to communicate meaning (always pair with icon, text, or pattern)"
+  - "Never use feedback-error (red) for non-error, non-destructive UI elements"
+  - "Never use interactive-primary (blue) for static, non-interactive text (except links)"
+  - "Text on any background must meet WCAG AA contrast (4.5:1 for body, 3:1 for heading-lg and above)"
+  - "Never use more than one background color per card"
+
+spacing_guardrails:
+  - "Never use inconsistent spacing between identical elements in a group"
+  - "Never use zero padding inside a container with a visible border or background"
+  - "Related elements must be closer together than unrelated elements"
+  - "Form fields within the same group use spacing-lg between them. Between groups, use spacing-xl."
+
+interaction_guardrails:
+  - "Never rely on hover as the only way to reveal actions (must be accessible via keyboard and touch)"
+  - "Never move or reflow content while the user is interacting with nearby elements"
+  - "Disabled buttons must have a tooltip or adjacent text explaining why they're disabled"
+  - "All interactive elements must have a visible focus state (2px ring, interactive-primary)"
+  - "Touch targets must be minimum 44x44px"
+  - "Never auto-focus an input that scrolls the page on load"
+  - "Navigation between pages should never lose unsaved form data without a warning"
+
+accessibility_guardrails:
+  - "Every image must have alt text (descriptive for content, empty string for decorative)"
+  - "Form inputs must always have visible labels. Placeholders are not labels."
+  - "Error messages must be associated with the specific field, not just displayed at the top"
+  - "The page must be fully navigable by keyboard"
+  - "Modal focus must be trapped inside the modal while it's open"
+  - "Closing a modal must return focus to the element that opened it"
+  - "Dynamic content changes must be announced to screen readers (use aria-live regions)"

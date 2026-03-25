@@ -1,0 +1,78 @@
+# layouts.yaml
+# Page-level layout patterns for your product.
+# Define the structure, not the content.
+# 
+# For each layout, include:
+# - structure: the overall layout type
+# - regions: what goes where
+# - responsive: how it adapts
+# - when_to_use: which pages use this layout
+
+layout_patterns:
+
+  # Example: Sidebar + Detail layout
+  # Common for: settings, account, admin panels
+  #
+  # sidebar_detail:
+  #   structure: "sidebar-detail"
+  #   sidebar:
+  #     width: ""
+  #     background: ""
+  #     navigation: ""
+  #     active_state: ""
+  #   detail:
+  #     max_width: ""
+  #     padding: ""
+  #     sections: ""
+  #     section_spacing: ""
+  #   responsive:
+  #     breakpoint: ""
+  #     behavior: ""
+  #   when_to_use: ""
+
+  # Example: Grid Cards layout
+  # Common for: dashboards, galleries, product listings
+  #
+  # grid_cards:
+  #   structure: "grid-cards"
+  #   grid:
+  #     columns: ""
+  #     min_card_width: ""
+  #     gap: ""
+  #   header:
+  #     includes: []
+  #     alignment: ""
+  #   responsive:
+  #     breakpoint: ""
+  #     behavior: ""
+  #   when_to_use: ""
+
+  # Example: List + Detail (master-detail) layout
+  # Common for: email, messaging, CRM, file managers
+  #
+  # list_detail:
+  #   structure: "list-detail"
+  #   list:
+  #     width: ""
+  #     item_height: ""
+  #     selected_state: ""
+  #   detail:
+  #     flex: ""
+  #     padding: ""
+  #   responsive:
+  #     breakpoint: ""
+  #     behavior: ""
+  #   when_to_use: ""
+
+  # Example: Single column centered layout
+  # Common for: onboarding, auth, forms, content pages
+  #
+  # centered_column:
+  #   structure: "single-column-centered"
+  #   container:
+  #     max_width: ""
+  #     padding: ""
+  #   content_alignment: ""
+  #   responsive:
+  #     behavior: ""
+  #   when_to_use: ""

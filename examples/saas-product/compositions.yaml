@@ -1,0 +1,155 @@
+# SaaS Product Composition Rules
+
+composition_rules:
+
+  form_actions:
+    pattern: "primary-secondary-pair"
+    primary:
+      component: "Button"
+      variant: "primary"
+      position: "right"
+    secondary:
+      component: "Button"
+      variant: "ghost"
+      label: "Cancel, Back, or Clear depending on context"
+      position: "left-of-primary"
+      gap: "spacing-sm"
+    destructive_override:
+      when: "action is irreversible (delete, remove, revoke)"
+      primary_variant: "danger"
+      requires: "confirmation dialog before executing"
+    mobile:
+      layout: "full-width-stack"
+      order: "primary on top, secondary below"
+    anti_patterns:
+      - "Never place two primary buttons side by side"
+      - "Never omit the secondary action in a form"
+      - "Never use 'Submit' as a button label. Use the specific action: 'Save changes', 'Create project', 'Send invite'"
+
+  page_header:
+    structure: "title row with optional actions"
+    left:
+      - breadcrumb: "optional, only if 2+ levels deep"
+      - page_title: "heading-xl"
+      - description: "optional, body-md, text-secondary, max 1 line"
+    right:
+      - secondary_action: "ghost button, optional"
+      - primary_action: "primary button"
+    spacing:
+      breadcrumb_to_title: "spacing-xs"
+      title_to_description: "spacing-xs"
+      header_to_content: "spacing-xl"
+    mobile:
+      actions: "below title, full-width, spacing-md above"
+
+  table_with_actions:
+    header_row:
+      left: ["search-input (240px min-width)"]
+      right: ["filter-dropdown", "primary-action-button"]
+      gap: "spacing-sm between right-side actions"
+      spacing_below: "spacing-md"
+    table:
+      header: "sticky, surface-secondary background, body-sm font, text-secondary, uppercase"
+      rows: "surface-primary, border-bottom default"
+      row_hover: "surface-secondary background"
+      row_height: "48px minimum"
+      cell_padding: "spacing-sm vertical, spacing-md horizontal"
+      actions_column: "right-most, overflow menu icon, visible on hover/focus"
+      selection: "checkbox column, left-most, only when bulk actions exist"
+    bulk_actions:
+      position: "replaces header row when items selected"
+      includes: ["selection count", "bulk actions", "clear selection"]
+      background: "interactive-primary at 10% opacity"
+    anti_patterns:
+      - "Never put more than 3 visible actions per row (use overflow menu)"
+      - "Search always goes on the left"
+      - "Never use a table for fewer than 3 columns (use a list instead)"
+
+  card:
+    structure: "header-body-footer"
+    header:
+      title: "heading-md"
+      subtitle: "body-sm, text-secondary, optional"
+      action: "overflow menu icon, top-right, optional"
+      padding: "spacing-md"
+    body:
+      padding: "spacing-md (no top padding, shared with header)"
+      content: "varies by card type"
+    footer:
+      padding: "spacing-md"
+      border_top: "border-default"
+      content: "actions or metadata, right-aligned"
+    elevation: "shadow-sm on surface-elevated"
+    radius: "radius-md"
+    anti_patterns:
+      - "Never put a card inside a card"
+      - "Cards in the same grid must be equal height"
+      - "Never exceed 4 distinct content sections inside a single card"
+
+  modal:
+    max_width: "560px"
+    structure: "header-body-actions"
+    header:
+      title: "heading-md"
+      close: "X button, top-right"
+      padding: "spacing-lg"
+      border_bottom: "border-default"
+    body:
+      padding: "spacing-lg"
+      max_height: "60vh"
+      overflow: "vertical scroll"
+    actions:
+      padding: "spacing-lg"
+      border_top: "border-default"
+      alignment: "right"
+      pattern: "same as form_actions"
+    overlay:
+      background: "black at 50% opacity"
+      click_to_close: true
+      escape_to_close: true
+    anti_patterns:
+      - "Never open a modal from inside a modal"
+      - "Never use a modal for content that requires comparison with the page behind it"
+      - "Actions should always be visible without scrolling"
+
+  notification_toast:
+    position: "top-right, 16px from edges"
+    max_width: "420px"
+    structure: "icon + message + optional action + dismiss"
+    variants:
+      success: "success icon, success color accent"
+      error: "error icon, error color accent, persists until dismissed"
+      warning: "warning icon, warning color accent"
+      info: "info icon, primary color accent"
+    auto_dismiss: "5 seconds for success and info, persist for error and warning"
+    stacking: "newest on top, max 3 visible"
+    anti_patterns:
+      - "Never use toasts for information that requires user action (use a dialog)"
+      - "Never show more than one toast for the same event"
+
+  form_field:
+    structure: "label-input-helper"
+    label:
+      position: "above input"
+      font: "body-sm, font-weight 500"
+      required_indicator: "asterisk after label text, danger color"
+    input:
+      height: "40px"
+      padding: "spacing-sm horizontal"
+      border: "border-default, radius-sm"
+      focus: "border-focus, 2px ring"
+    helper_text:
+      position: "below input"
+      font: "body-sm, text-secondary"
+    error_text:
+      position: "replaces helper text"
+      font: "body-sm, feedback-error"
+      icon: "error icon before text"
+    spacing:
+      label_to_input: "spacing-xs"
+      input_to_helper: "spacing-xs"
+      field_to_field: "spacing-lg"
+    anti_patterns:
+      - "Never use placeholder text as a label substitute"
+      - "Never place labels to the left of inputs on mobile"
+      - "Never validate on blur if the user hasn't finished typing (validate on submit or after a 2s pause)"

@@ -1,0 +1,117 @@
+# Marketing Site Layout Patterns
+
+layout_patterns:
+
+  hero:
+    structure: "centered or split"
+    centered_hero:
+      alignment: "center"
+      max_width: "800px for text"
+      includes: ["overline (optional)", "display headline", "subheading (body-lg)", "CTA group", "social proof strip (optional)"]
+      cta_group: "primary CTA + secondary CTA, horizontal, centered"
+      spacing: "spacing-3xl below hero to first section"
+      background: "surface-brand, surface-dark, or gradient"
+    split_hero:
+      layout: "text left (50%), visual right (50%)"
+      text_alignment: "left"
+      visual: "product screenshot, illustration, or video"
+      vertical_center: true
+      gap: "spacing-xl between text and visual"
+    responsive:
+      breakpoint: "768px"
+      behavior: "split hero stacks vertically (text on top, visual below)"
+      display_font: "reduces to heading-xl on mobile"
+    when_to_use: "Top of every landing page. One per page."
+
+  features_grid:
+    structure: "section-header + grid"
+    section_header:
+      alignment: "center"
+      includes: ["overline", "heading-xl", "body-lg description"]
+      max_width: "640px"
+      spacing_below: "spacing-xl"
+    grid:
+      columns: 3
+      gap: "spacing-lg"
+      card_content: ["icon or illustration", "heading-md", "body-md description"]
+      card_alignment: "left-aligned text, icon top-left or top-center"
+    responsive:
+      tablet: "2 columns"
+      mobile: "single column"
+    when_to_use: "Feature overview, benefits section, use cases"
+
+  feature_spotlight:
+    structure: "alternating text-image rows"
+    row:
+      layout: "text (50%) + image (50%), alternating sides"
+      text_includes: ["overline (optional)", "heading-lg", "body-md", "bullet points or feature list (optional)", "text link or secondary CTA"]
+      image: "product screenshot, illustration, or diagram"
+      vertical_center: true
+      gap: "spacing-xl"
+    row_spacing: "spacing-2xl between rows"
+    alternation: "first row text-left/image-right, second row flips"
+    responsive:
+      breakpoint: "768px"
+      behavior: "all rows stack vertically, image below text"
+    when_to_use: "Deep-dive on 2-4 key features"
+
+  pricing:
+    structure: "section-header + pricing-cards"
+    section_header:
+      alignment: "center"
+      includes: ["overline", "heading-xl", "toggle for monthly/annual (optional)"]
+    cards:
+      layout: "horizontal row, equal width"
+      recommended: "one card visually elevated (border-primary, shadow-md, 'Popular' badge)"
+      card_content: ["plan name (heading-md)", "price (display or heading-xl)", "billing period", "feature list with checkmarks", "CTA button"]
+      max_cards: 4
+    responsive:
+      tablet: "2 columns, wrap"
+      mobile: "single column stack, recommended plan first"
+    when_to_use: "Pricing section. One per page."
+
+  testimonials:
+    structure: "section-header + testimonial cards or carousel"
+    card_content: ["quote text (body-md, italic optional)", "avatar", "name (body-md, bold)", "title and company (body-sm, text-secondary)"]
+    layout_options:
+      grid: "3 columns for 3+ testimonials"
+      single_featured: "one large testimonial, centered, max-width 720px"
+      carousel: "horizontal scroll, 1 visible on mobile, 3 on desktop"
+    background: "surface-brand or surface-dark for contrast with adjacent sections"
+    responsive:
+      tablet: "2 columns or carousel"
+      mobile: "single column stack or carousel"
+    when_to_use: "Social proof section"
+
+  cta_band:
+    structure: "full-width colored section with centered text and CTA"
+    background: "surface-dark or surface-brand"
+    max_width: "640px for text content"
+    alignment: "center"
+    includes: ["heading-lg", "body-lg (optional)", "primary CTA button"]
+    padding: "spacing-2xl vertical"
+    when_to_use: "Between major sections or above footer. One or two per page max."
+
+  footer:
+    structure: "multi-column links + bottom bar"
+    background: "surface-dark"
+    columns:
+      layout: "4-5 columns of links, grouped by category"
+      column_header: "heading-sm or body-md bold, text-on-dark"
+      links: "body-sm, text-on-dark-secondary"
+    bottom_bar:
+      includes: ["copyright", "legal links (privacy, terms)", "social icons"]
+      border_top: "subtle divider"
+    responsive:
+      tablet: "2 columns"
+      mobile: "single column accordion or stacked"
+    when_to_use: "Bottom of every page"
+
+  page_rhythm:
+    description: "How sections alternate for visual variety"
+    rules:
+      - "Never use the same background color for adjacent sections"
+      - "Alternate between surface-primary, surface-brand, and surface-dark"
+      - "Every 3rd or 4th section should use a dark background for contrast"
+      - "CTA bands break up content sections and create natural pause points"
+    section_spacing: "spacing-2xl or spacing-3xl between major sections"

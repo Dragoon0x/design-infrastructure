@@ -1,0 +1,43 @@
+# Marketing Site State Patterns
+
+state_patterns:
+
+  loading_state:
+    page_load:
+      approach: "content should be server-rendered or statically generated. No visible loading states."
+      fallback: "if dynamic content loads client-side, use skeleton matching the section shape"
+    image_loading:
+      approach: "low-quality placeholder or dominant color background until image loads"
+      lazy_load: "images below the fold should lazy-load"
+    anti_patterns:
+      - "Marketing pages should never show a spinner on initial load"
+      - "Hero images must be eagerly loaded, not lazy"
+
+  form_states:
+    newsletter_signup:
+      default: "email input + submit button, inline, single row"
+      submitting: "button shows spinner, input disabled"
+      success: "replace form with success message: 'You're in. Check your inbox.'"
+      error: "inline error below input, red border, specific message"
+    contact_form:
+      default: "stacked fields, primary CTA at bottom"
+      submitting: "button disabled with spinner"
+      success: "replace entire form with confirmation message and next step"
+      error: "field-level errors, form stays populated"
+    anti_patterns:
+      - "Never clear form fields on error"
+      - "Never redirect to a separate 'thank you' page for simple forms"
+      - "Success messages should tell the user what happens next"
+
+  interactive_states:
+    pricing_toggle:
+      default: "monthly selected"
+      toggle: "smooth transition, prices update immediately"
+      savings_badge: "show annual savings as a badge next to toggle: 'Save 20%'"
+    faq_accordion:
+      default: "all collapsed"
+      open: "one item open at a time, smooth expand animation"
+      indicator: "plus/minus icon or chevron, right-aligned"
+    nav_scroll:
+      default: "transparent or subtle background"
+      scrolled: "white background with shadow-sm, blur effect"

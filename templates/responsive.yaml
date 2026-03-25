@@ -1,0 +1,60 @@
+# responsive.yaml
+# Breakpoint behaviors and adaptation rules.
+# Not just "when does the sidebar collapse" but
+# how every pattern transforms across screen sizes.
+
+breakpoints:
+  mobile: "0-767px"
+  tablet: "768-1023px"
+  desktop: "1024px+"
+  # wide: "1440px+"  (optional, add if your product needs it)
+
+responsive_rules:
+
+  navigation:
+    desktop: ""    # e.g. "horizontal top bar" or "persistent sidebar"
+    tablet: ""     # e.g. "hamburger menu" or "collapsed sidebar"
+    mobile: ""     # e.g. "bottom tab bar" or "hamburger menu"
+
+  grid_behavior:
+    desktop: ""    # e.g. "3-4 columns"
+    tablet: ""     # e.g. "2 columns"
+    mobile: ""     # e.g. "single column"
+    
+  tables:
+    desktop: "full table with all columns"
+    tablet: ""     # e.g. "hide non-essential columns"
+    mobile: ""     # e.g. "card-based layout per row" or "horizontal scroll"
+    
+  modals:
+    desktop: "centered overlay"
+    mobile: ""     # e.g. "full-screen sheet from bottom"
+
+  forms:
+    desktop: ""    # e.g. "multi-column where appropriate"
+    mobile: ""     # e.g. "single column, stacked labels"
+
+  typography_scaling:
+    # Define if/how type sizes change across breakpoints
+    heading_xl:
+      desktop: ""
+      mobile: ""
+    heading_lg:
+      desktop: ""
+      mobile: ""
+
+  spacing_scaling:
+    # Define if spacing compresses on smaller screens
+    approach: ""   # e.g. "reduce xl and 2xl by 25% on mobile"
+
+  touch_targets:
+    minimum_size: "44px"
+    minimum_gap: "8px"
+    applies_to: "all interactive elements on touch devices"
+
+global_anti_patterns:
+  - "Never hide critical actions behind a hamburger menu"
+  - "Never use hover-only interactions without a touch alternative"
+  - "Never assume screen size equals device type (tablets can be in landscape)"
+  - "Never shrink text below 14px on mobile"
+  - "Never use horizontal scroll for primary content"

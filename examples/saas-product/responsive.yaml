@@ -1,0 +1,76 @@
+# SaaS Product Responsive Rules
+
+breakpoints:
+  mobile: "0-767px"
+  tablet: "768-1023px"
+  desktop: "1024px+"
+  wide: "1440px+"
+
+responsive_rules:
+
+  navigation:
+    desktop: "persistent left sidebar, 240px wide, collapsible to 64px icon-only"
+    tablet: "collapsed sidebar (icon-only, 64px) by default, expandable on click"
+    mobile: "bottom tab bar for primary nav (max 5 items), hamburger for secondary"
+    anti_patterns:
+      - "Never hide primary navigation behind a hamburger on desktop"
+      - "Bottom tab bar items must have both icon and label"
+
+  sidebar_detail_layouts:
+    desktop: "sidebar visible, detail area fills remaining width"
+    tablet: "sidebar collapses to horizontal tabs above detail area"
+    mobile: "tabs stack horizontally, scrollable if more than 4"
+
+  grid_cards:
+    desktop: "auto-fill grid, min 320px per card"
+    wide: "max 4 columns to prevent cards from getting too wide"
+    tablet: "2 columns"
+    mobile: "single column, full-width cards"
+
+  tables:
+    desktop: "full table with all columns visible"
+    tablet: "hide low-priority columns (timestamps, secondary metadata)"
+    mobile: "each row becomes a card with key-value pairs stacked vertically"
+    column_priority: "define which columns hide first in column metadata"
+
+  modals:
+    desktop: "centered overlay, max-width 560px"
+    tablet: "centered overlay, max-width 90vw"
+    mobile: "full-screen sheet sliding up from bottom, close button top-right"
+
+  forms:
+    desktop: "two-column layout for related short fields (first/last name, city/state)"
+    tablet: "same as desktop"
+    mobile: "all fields single column, stacked"
+
+  page_headers:
+    desktop: "title left, actions right, single row"
+    mobile: "title full-width, actions below title, full-width buttons"
+
+  typography_scaling:
+    heading_xl:
+      desktop: "30px"
+      mobile: "24px"
+    heading_lg:
+      desktop: "24px"
+      mobile: "20px"
+    heading_md:
+      desktop: "20px"
+      mobile: "18px"
+    body:
+      note: "body sizes do not change across breakpoints"
+
+  spacing_scaling:
+    approach: "xl and 2xl reduce by 33% on mobile"
+    xl:
+      desktop: "32px"
+      mobile: "24px"
+    "2xl":
+      desktop: "48px"
+      mobile: "32px"
+    note: "xs, sm, md, lg stay consistent across breakpoints"
+
+  touch_targets:
+    minimum_size: "44px"
+    minimum_gap: "8px between adjacent targets"
+    applies_to: "buttons, links, checkboxes, radio buttons, dropdown triggers, tab items"

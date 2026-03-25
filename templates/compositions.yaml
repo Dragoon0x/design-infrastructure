@@ -1,0 +1,101 @@
+# compositions.yaml
+# How components combine. The assembly logic your 
+# senior designers know intuitively but never wrote down.
+#
+# For each composition, include:
+# - components involved
+# - their arrangement and relationship
+# - spacing between them
+# - mobile/responsive behavior
+# - anti-patterns (what NOT to do)
+
+composition_rules:
+
+  # Example: Form action buttons
+  #
+  # form_actions:
+  #   pattern: "primary-secondary-pair"
+  #   primary:
+  #     component: "Button"
+  #     variant: "primary"
+  #     position: "right"
+  #   secondary:
+  #     component: "Button"
+  #     variant: "ghost"
+  #     position: "left-of-primary"
+  #     gap: ""
+  #   destructive_override:
+  #     when: "action is irreversible"
+  #     primary_variant: "danger"
+  #     requires: "confirmation-dialog"
+  #   mobile:
+  #     layout: "full-width-stack"
+  #     order: "primary-on-top"
+  #   anti_patterns:
+  #     - "Never place two primary buttons side by side"
+  #     - "Never omit the secondary action in a form"
+
+  # Example: Page header
+  #
+  # page_header:
+  #   structure: "title-row with actions"
+  #   left:
+  #     - breadcrumb (optional)
+  #     - page_title
+  #     - description (optional)
+  #   right:
+  #     - secondary_action (optional)
+  #     - primary_action
+  #   spacing:
+  #     below_breadcrumb: ""
+  #     below_title: ""
+  #     below_header: ""
+  #   mobile:
+  #     actions: "below title, full-width"
+
+  # Example: Data table header
+  #
+  # table_header:
+  #   left: ["search-input"]
+  #   right: ["filter-dropdown", "primary-action"]
+  #   spacing_below: ""
+  #   search_width: ""
+  #   anti_patterns:
+  #     - "Never put more than 3 actions in the header row"
+  #     - "Search always goes on the left"
+
+  # Example: Card content
+  #
+  # card_content:
+  #   structure: "header-body-footer"
+  #   header:
+  #     includes: ["title", "subtitle or metadata"]
+  #     action: "optional overflow menu, top-right"
+  #   body:
+  #     padding: ""
+  #     content: "varies by card type"
+  #   footer:
+  #     includes: ["actions or metadata"]
+  #     border_top: "subtle divider"
+  #   anti_patterns:
+  #     - "Never put a card inside a card"
+  #     - "Cards in the same row should be equal height"
+
+  # Example: Modal dialog
+  #
+  # modal:
+  #   max_width: ""
+  #   structure: "header-body-actions"
+  #   header:
+  #     includes: ["title", "close-button"]
+  #   body:
+  #     padding: ""
+  #     max_height: "60vh with scroll"
+  #   actions:
+  #     position: "bottom-right"
+  #     pattern: "same as form_actions"
+  #   overlay: "semi-transparent background"
+  #   close_behavior: "click outside or escape key"
+  #   anti_patterns:
+  #     - "Never open a modal from inside a modal"
+  #     - "Modals should never require scrolling to see the actions"

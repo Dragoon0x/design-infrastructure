@@ -1,0 +1,102 @@
+{
+  "_meta": {
+    "description": "Design tokens with usage context. Add 'usage' and 'never' fields to help agents pick the right token for the right situation.",
+    "version": "1.0",
+    "last_updated": ""
+  },
+  "color": {
+    "surface": {
+      "primary": {
+        "value": "",
+        "usage": "",
+        "never": ""
+      },
+      "secondary": {
+        "value": "",
+        "usage": "",
+        "never": ""
+      },
+      "elevated": {
+        "value": "",
+        "usage": "",
+        "never": ""
+      }
+    },
+    "text": {
+      "primary": {
+        "value": "",
+        "usage": "",
+        "contrast_note": ""
+      },
+      "secondary": {
+        "value": "",
+        "usage": "",
+        "never": "",
+        "contrast_note": ""
+      },
+      "disabled": {
+        "value": "",
+        "usage": "",
+        "never": ""
+      }
+    },
+    "interactive": {
+      "primary": {
+        "value": "",
+        "usage": "",
+        "hover": "",
+        "active": ""
+      },
+      "danger": {
+        "value": "",
+        "usage": "",
+        "never": ""
+      }
+    },
+    "border": {
+      "default": {
+        "value": "",
+        "usage": ""
+      },
+      "strong": {
+        "value": "",
+        "usage": ""
+      }
+    },
+    "feedback": {
+      "success": { "value": "", "usage": "" },
+      "warning": { "value": "", "usage": "" },
+      "error": { "value": "", "usage": "" },
+      "info": { "value": "", "usage": "" }
+    }
+  },
+  "spacing": {
+    "xs": { "value": "", "usage": "" },
+    "sm": { "value": "", "usage": "" },
+    "md": { "value": "", "usage": "" },
+    "lg": { "value": "", "usage": "" },
+    "xl": { "value": "", "usage": "" },
+    "2xl": { "value": "", "usage": "" }
+  },
+  "typography": {
+    "heading-xl": { "size": "", "weight": "", "line_height": "", "usage": "" },
+    "heading-lg": { "size": "", "weight": "", "line_height": "", "usage": "" },
+    "heading-md": { "size": "", "weight": "", "line_height": "", "usage": "" },
+    "heading-sm": { "size": "", "weight": "", "line_height": "", "usage": "" },
+    "body-lg": { "size": "", "weight": "", "line_height": "", "usage": "" },
+    "body-md": { "size": "", "weight": "", "line_height": "", "usage": "" },
+    "body-sm": { "size": "", "weight": "", "line_height": "", "usage": "" },
+    "caption": { "size": "", "weight": "", "line_height": "", "usage": "" }
+  },
+  "shadow": {
+    "sm": { "value": "", "usage": "" },
+    "md": { "value": "", "usage": "" },
+    "lg": { "value": "", "usage": "" }
+  },
+  "radius": {
+    "sm": { "value": "", "usage": "" },
+    "md": { "value": "", "usage": "" },
+    "lg": { "value": "", "usage": "" },
+    "full": { "value": "", "usage": "" }
+  }
+}

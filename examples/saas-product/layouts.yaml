@@ -1,0 +1,109 @@
+# SaaS Product Layout Patterns
+
+layout_patterns:
+
+  dashboard:
+    structure: "top-header, grid-cards"
+    header:
+      includes: ["page-title", "date-range-picker", "primary-action"]
+      alignment: "title left, actions right"
+      spacing_below: "spacing-xl"
+    grid:
+      columns: "auto-fill"
+      min_card_width: "320px"
+      gap: "spacing-md"
+    responsive:
+      breakpoint: "1024px"
+      tablet: "2 columns"
+      mobile: "single column stack"
+    when_to_use: "Overview pages, analytics, home screens"
+
+  settings:
+    structure: "sidebar-detail"
+    sidebar:
+      width: "240px"
+      background: "surface-secondary"
+      navigation: "vertical list, grouped by category"
+      active_state: "highlighted background + left border accent"
+      padding: "spacing-md"
+    detail:
+      max_width: "720px"
+      padding: "spacing-xl"
+      sections: "grouped by card, one concern per card"
+      section_spacing: "spacing-lg"
+    responsive:
+      breakpoint: "768px"
+      behavior: "sidebar collapses to horizontal tabs at top"
+    when_to_use: "Settings, account, preferences, admin configuration"
+
+  list_view:
+    structure: "header-bar, table or list"
+    header:
+      left: ["page-title"]
+      right: ["search-input", "filter-dropdown", "primary-action"]
+      spacing_below: "spacing-lg"
+    content:
+      type: "table for structured data, card-list for rich content"
+      table_header: "sticky on scroll"
+      row_actions: "overflow menu on hover/focus, right-aligned"
+      selection: "checkbox column, left-most, when bulk actions available"
+    pagination:
+      position: "bottom-right"
+      default_per_page: 25
+    empty_state:
+      follows: "empty_state pattern from states.yaml"
+    responsive:
+      breakpoint: "768px"
+      behavior: "table converts to card-per-row layout"
+    when_to_use: "Users list, projects list, invoices, logs, any tabular data"
+
+  detail_view:
+    structure: "header, tabbed-content or single-scroll"
+    header:
+      includes: ["back-link", "entity-title", "status-badge", "actions"]
+      back_link: "top-left, returns to list view"
+      actions: "top-right, primary + overflow menu"
+      spacing_below: "spacing-lg"
+    content:
+      approach: "tabs if 3+ distinct sections, single scroll if fewer"
+      max_width: "960px"
+      tab_content_padding: "spacing-lg"
+    responsive:
+      breakpoint: "768px"
+      behavior: "tabs become accordion on mobile"
+    when_to_use: "User profile, project detail, invoice detail, any entity deep-dive"
+
+  onboarding:
+    structure: "centered-column, stepped"
+    container:
+      max_width: "560px"
+      centered: true
+      padding: "spacing-2xl top"
+    progress:
+      type: "step indicator, top of container"
+      style: "dots or numbered steps, not a progress bar"
+    step_content:
+      heading: "heading-lg, describes what this step accomplishes"
+      body: "body-lg for instructions"
+      form: "single-column, one concern per step"
+    navigation:
+      back: "top-left text link"
+      next: "bottom-right primary button"
+      skip: "bottom-left ghost button, only when step is optional"
+    responsive:
+      behavior: "already single-column, reduce horizontal padding on mobile"
+    when_to_use: "First-run setup, multi-step forms, guided configuration"
+
+  auth:
+    structure: "centered-card"
+    container:
+      max_width: "400px"
+      centered: true
+      vertical_center: true
+    card:
+      padding: "spacing-xl"
+      includes: ["logo", "heading", "form", "actions", "footer-links"]
+    footer_links: "sign up / forgot password / SSO options"
+    responsive:
+      behavior: "card goes full-width on mobile, remove card shadow, use page background"
+    when_to_use: "Login, signup, forgot password, magic link, SSO selection"
